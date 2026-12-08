@@ -4,14 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Paradox of Stigma</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: hushed, serious museum gallery; the visitor slows down.
-   IDEA: a real exhibition: entrance wall, a spot-lit gallery of five works, wall labels, an exit wall.
-   PICTURE: a charcoal gallery wall with five lit exhibits over a wood floor; each opens on a plinth.
-   COLOUR+TYPE: charcoal wall, warm spotlight, gallery-white labels, oak floor, one oxide-red mark; Inter Tight signage + Newsreader text.
-   LAYOUT: entrance wall (title + intro bullets), gallery wall, exit wall, sources on a white wall. */
+
 :root{color-scheme:dark;--wall:#262524;--wall2:#1d1c1b;--ink:#f1ede6;--mute:#b5ada2;--label:#f7f5f1;--lk:#1c1b1a;--red:#b23a2b;--light:255,233,196}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
@@ -137,6 +134,8 @@ dialog[open]{animation:fade .4s ease}
 .stage{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:90px 6% 0;position:relative}
 .stage .pc{width:min(380px,80%);position:relative;z-index:1}
 .stage svg{width:100%;height:auto;display:block}
+.stage .pc.v{width:min(640px,94%)}
+.vid{background:#111;padding:10px;border-radius:6px;box-shadow:0 20px 40px #000a}.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .plinth{width:min(300px,64%);height:clamp(120px,22vh,220px);background:linear-gradient(90deg,#d9d5ce,#f4f1ec 40%,#cfcac2);box-shadow:0 30px 40px #0009;margin-top:-2px;position:relative}
 .plinth::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#fbfaf7}
 .panel{background:var(--label);color:var(--lk);margin:clamp(16px,3vw,40px);padding:clamp(22px,3vw,40px);align-self:center;box-shadow:0 20px 50px #0008;max-height:calc(100dvh - 48px);overflow:auto}
@@ -163,6 +162,18 @@ dialog[open]{animation:fade .4s ease}
 
 <script>
 {
+
+
+const LINKS={
+ becky:'https://img.youtube.com/vi/B_PDZfAXxgM/hqdefault.jpg',
+ stoehr:'',
+ frontline:'',
+ purdue:'',
+ mothers:''
+};
+
+const VIDEO={becky:'B_PDZfAXxgM'};
+const canEmbed=location.protocol==='https:';
 const S=[
  {id:'becky',no:'I',call:'MS-OP-01 / I',label:['Fentanyl Addict','Interview: Becky'],box:'#cf9f5f',
   title:'Fentanyl Addict interview-Becky',creator:'Soft White Underbelly',date:'2023',format:'Video interview',
@@ -222,7 +233,7 @@ const OBJ={
 const KIND={becky:'screen',stoehr:'art',frontline:'photo',purdue:'photo',mothers:'photo'};
 const pic=id=>`<span class="ph ph-${KIND[id]}"><img data-id="${id}" alt=""></span>${OBJ[id]}`;
 const EXT=['jpg','jpeg','png','webp'];
-function loadPics(root){root.querySelectorAll('.ph img').forEach(img=>{let k=0;const box=img.parentNode;img.addEventListener('load',()=>box.classList.add('ok'));img.addEventListener('error',()=>{k++;if(k<EXT.length)img.src='images/'+img.dataset.id+'.'+EXT[k]});img.src='images/'+img.dataset.id+'.'+EXT[0]})}
+function loadPics(root){root.querySelectorAll('.ph img').forEach(img=>{const id=img.dataset.id,list=[...(LINKS[id]?[LINKS[id]]:[]),...EXT.map(e=>'images/'+id+'.'+e)];let k=0;const box=img.parentNode;img.addEventListener('load',()=>box.classList.add('ok'));img.addEventListener('error',()=>{k++;if(k<list.length)img.src=list[k]});img.src=list[0]})}
 const MED={becky:'Digital video',stoehr:'Painting',frontline:'Collected accounts',purdue:'News report',mothers:'Journal article'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -236,7 +247,7 @@ $('bib').innerHTML=[...S].sort((a,b)=>a.cite.replace(/<[^>]+>/g,'').localeCompar
 function open(id){
  const i=S.findIndex(s=>s.id===id);if(i<0)return;const s=S[i],p=S[(i+S.length-1)%S.length],n=S[(i+1)%S.length];
  $('room').innerHTML=`<div class="stage"><div class="top"><span>Gallery 1 · Exhibit ${i+1} of ${S.length}</span><button data-act="close">Back to gallery</button></div>
-  <div class="pc">${pic(s.id)}</div><div class="plinth"></div></div>
+  ${VIDEO[s.id]&&canEmbed?`<div class="pc v"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(VIDEO[s.id])}?rel=0" title="${esc(s.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div><div class="plinth"></div>`:`<div class="pc">${pic(s.id)}</div><div class="plinth"></div>`}</div>
  <div class="panel"><span class="n">Exhibit ${i+1}</span><h2 id="pT">${esc(s.title)}</h2>
   <dl class="meta"><dt>Creator</dt><dd>${esc(s.creator)}</dd><dt>Date</dt><dd>${s.date}</dd><dt>Medium</dt><dd>${MED[s.id]}</dd></dl>
   <p class="pq">${esc(s.quote)}</p>${s.notes.map(t=>`<p>${esc(t)}</p>`).join('')}
