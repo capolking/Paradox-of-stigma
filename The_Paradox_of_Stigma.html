@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Paradox of Stigma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed, serious museum gallery; the visitor slows down.
+   IDEA: a real exhibition: entrance wall, a spot-lit gallery of five works, wall labels, an exit wall.
+   PICTURE: a charcoal gallery wall with five lit exhibits over a wood floor; each opens on a plinth.
+   COLOUR+TYPE: charcoal wall, warm spotlight, gallery-white labels, oak floor, one oxide-red mark; Inter Tight signage + Newsreader text.
+   LAYOUT: entrance wall (title + intro bullets), gallery wall, exit wall, sources on a white wall. */
+:root{color-scheme:dark;--wall:#262524;--wall2:#1d1c1b;--ink:#f1ede6;--mute:#b5ada2;--label:#f7f5f1;--lk:#1c1b1a;--red:#b23a2b;--light:255,233,196}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
+h1,h2,h3,.sig{font-family:"Inter Tight",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:600}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid rgb(var(--light));outline-offset:4px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".55"/></filter>
+ <filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b46a"/><stop offset=".45" stop-color="#8e6a2c"/><stop offset=".7" stop-color="#c59a4c"/><stop offset="1" stop-color="#6e4f1e"/></linearGradient>
+ <radialGradient id="scr" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#8f8f8f"/><stop offset=".45" stop-color="#3c3c3c"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="cork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9784a"/><stop offset="1" stop-color="#8a5f37"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf9f4"/><stop offset="1" stop-color="#e9e4d9"/></linearGradient>
+</defs></svg>
+
+<style>
+.entry{background:radial-gradient(ellipse 60% 80% at 25% 0%,rgba(var(--light),.13),transparent 70%),var(--wall)}
+.entry .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
+.gal{font-family:"Inter Tight",sans-serif;font-size:14px;color:var(--mute);margin:0 0 18px;display:flex;gap:10px;align-items:center}
+.gal i{width:28px;height:2px;background:var(--red)}
+h1{font-size:clamp(44px,6.4vw,76px);letter-spacing:-.015em;font-weight:700}
+.sub{font-family:"Inter Tight",sans-serif;font-size:18px;color:var(--mute);margin:16px 0 0}
+.intro h2{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:14px}
+.pts{margin:0;padding-left:1.1em;columns:2 300px;column-gap:40px}.pts li{margin:0 0 10px;break-inside:avoid}.pts li::marker{color:var(--red)}
+@media(max-width:820px){.entry .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band entry">
+  <div class="wrap">
+    <div>
+      <p class="gal"><i></i>Gallery 1 · Digital exhibition</p>
+      <h1>The Paradox of Stigma</h1>
+      <p class="sub">Opioid addiction, stigma and mental health<br>Curated by Charlotte Polking</p>
+    </div>
+    <div class="intro">
+      <h2>Introduction</h2>
+      <ul class="pts">
+        <li>The opioid epidemic has taken the psychological phenomena of “addiction” to an entirely new level.</li>
+        <li>Addiction is a “chronic, treatable medical disease”; drug addiction-related deaths skyrocketed from the introduction of prescription opioids.</li>
+        <li>Drug addicts are widely regarded as lazy, unmotivated individuals that choose the life they choose for themselves.</li>
+        <li>Even addicts themselves regard themselves in this way, often self-stigmatizing themselves.</li>
+        <li>Many people that struggle with substances and compulsive behaviors have co-occurring diagnoses and symptoms.</li>
+        <li>The beginning of the opioid crisis lets even non-addicts empathize and understand the slippery slope of drug use.</li>
+        <li>The Sacklers advertised their drug as non-addictive. They raked in tens of billions of dollars as a result.</li>
+        <li>From 1999 to 2021, an estimated 645,000 people in the U.S. died from opioid-related overdoses.</li>
+        <li>The concept of drug stigmatization is in itself a paradox: people are taken advantage of behind the scenes, they become addicted, and then are blamed for their own troubles.</li>
+        <li>The missing piece is empathy. With one less blamer, there is one more empathetic advocate.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+.hall{position:relative;background:linear-gradient(var(--wall2),var(--wall) 30%,var(--wall));padding-bottom:0}
+.hall h2{font-size:clamp(26px,3vw,34px)}
+.hall .lead{color:var(--mute);margin:8px 0 0;font-family:"Inter Tight",sans-serif;font-size:15px}
+.wallrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:28px;align-items:start}
+.bay{position:relative;padding-top:70px;display:flex;flex-direction:column;align-items:center}
+.bay::before{content:"";position:absolute;left:-25%;right:-25%;top:6px;bottom:-30px;background:radial-gradient(closest-side at 50% 30%,rgba(var(--light),.26),rgba(var(--light),.08) 60%,rgba(var(--light),0));pointer-events:none}
+.bay::after{content:"";position:absolute;top:0;left:50%;width:46px;height:14px;transform:translateX(-50%);background:linear-gradient(#3a3836,#141312);border-radius:3px 3px 10px 10px;box-shadow:0 3px 0 rgba(var(--light),.5)}
+.obj{position:relative;background:none;border:0;padding:0;cursor:pointer;width:100%;max-width:220px;transition:transform .35s ease}
+.obj svg{display:block;width:100%;height:auto}
+.obj:hover,.obj:focus-visible{transform:translateY(-4px)}
+.wl{position:relative;margin-top:22px;width:100%;max-width:220px;background:var(--label);color:var(--lk);padding:12px 14px 14px;font-family:"Inter Tight",sans-serif;font-size:14px;line-height:1.35;box-shadow:0 2px 6px #0006}
+.wl .n{display:block;font-weight:700;color:var(--red);margin-bottom:4px}
+.wl b{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.wl .m{color:#5d5852;display:block}
+.wl button{margin-top:10px;background:none;border:0;padding:0;min-height:32px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.floor{height:clamp(90px,12vw,150px);margin-top:44px;background:
+ linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,0) 40%),
+ repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.25) 118px 120px),
+ linear-gradient(#6e5235,#4a3622);position:relative}
+.floor::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 60% at 50% 0,rgba(var(--light),.16),transparent 70%)}
+.base{position:absolute;left:0;right:0;top:-10px;height:10px;background:#141312}
+@media(max-width:980px){.wallrow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}}
+@media(max-width:600px){.wallrow{grid-template-columns:repeat(2,minmax(0,1fr))}.wl{font-size:13px}}
+</style>
+<section class="band hall" aria-labelledby="hallH">
+  <div class="wrap">
+    <h2 id="hallH">The exhibits</h2>
+    <p class="lead">Five works on view. Select an exhibit or its label to step closer.</p>
+    <div class="wallrow" id="wall"></div>
+  </div>
+  <div class="floor"><div class="base"></div></div>
+</section>
+
+<style>
+.exit{background:var(--wall2)}
+.exit .wrap{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.exit h2{font-size:15px;color:var(--mute);font-weight:500}
+.exit p{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.4;max-width:40ch}
+.src{background:#eeebe5;color:var(--lk)}
+.src h2{font-size:26px}
+.src ol{margin:18px 0 0;padding-left:1.2em;max-width:82ch;font-size:16px}.src li{margin:0 0 12px}
+.src a{overflow-wrap:anywhere}
+@media(max-width:700px){.exit .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band exit" aria-labelledby="exH">
+  <div class="wrap">
+    <h2 id="exH">Closing</h2>
+    <p>The addiction of opioid and other substances has skyrocketed from the sackler family and other predatory schemes that profit off of basic human vulnerability. Instead of blaming victims of addiction, we must see people through their struggles and work with them through their problems.</p>
+  </div>
+</section>
+<section class="band src" aria-labelledby="srcH">
+  <div class="wrap">
+    <h2 id="srcH">Sources</h2>
+    <ol id="bib"></ol>
+  </div>
+</section>
+
+<style>
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#151413;color:var(--ink)}
+dialog::backdrop{background:#000}
+dialog[open]{animation:fade .4s ease}
+@keyframes fade{from{opacity:0}}
+.room{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:radial-gradient(ellipse 40% 55% at 27% 10%,rgba(var(--light),.22),transparent 70%),linear-gradient(#232221 70%,#4a3622 70%,#2e2217)}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:90px 6% 0;position:relative}
+.stage .pc{width:min(380px,80%);position:relative;z-index:1}
+.stage svg{width:100%;height:auto;display:block}
+.plinth{width:min(300px,64%);height:clamp(120px,22vh,220px);background:linear-gradient(90deg,#d9d5ce,#f4f1ec 40%,#cfcac2);box-shadow:0 30px 40px #0009;margin-top:-2px;position:relative}
+.plinth::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#fbfaf7}
+.panel{background:var(--label);color:var(--lk);margin:clamp(16px,3vw,40px);padding:clamp(22px,3vw,40px);align-self:center;box-shadow:0 20px 50px #0008;max-height:calc(100dvh - 48px);overflow:auto}
+.panel .n{font-family:"Inter Tight",sans-serif;font-weight:700;color:var(--red);font-size:15px}
+.panel h2{font-size:clamp(24px,2.8vw,34px);margin:6px 0 10px}
+.panel .meta{font-family:"Inter Tight",sans-serif;font-size:14px;color:#5d5852;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0 0 18px}
+.panel .meta dt{font-weight:600;color:var(--lk)}.panel .meta dd{margin:0}
+.pq{font-size:clamp(21px,2.4vw,26px);line-height:1.3;border-left:3px solid var(--red);padding-left:14px;margin:0 0 16px}
+.panel p{margin:0 0 12px}
+.credit{font-family:"Inter Tight",sans-serif;font-size:13px;color:#5d5852;border-top:1px solid #d8d3cb;padding-top:12px;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--lk);background:var(--lk);color:var(--label);font:600 15px "Inter Tight",sans-serif;text-decoration:none;cursor:pointer}
+.b.o{background:transparent;color:var(--lk)}
+.top{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:2;font-family:"Inter Tight",sans-serif;font-size:14px;color:var(--mute)}
+.top button{min-height:44px;padding:0 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:var(--ink);cursor:pointer;font:600 14px "Inter Tight",sans-serif}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);background:#232221}.stage{padding-top:76px;background:radial-gradient(ellipse 60% 60% at 50% 0,rgba(var(--light),.22),transparent 70%),linear-gradient(#232221 72%,#4a3622 72%)}.plinth{height:70px}.panel{max-height:none;margin:0}}
+.ph{display:none;box-shadow:0 16px 28px #0009}.ph img{display:block;width:100%;height:auto}
+.ph.ok{display:block}.ph.ok+svg{display:none}
+.ph-screen{background:#141414;padding:8px;border-radius:6px}.ph-screen img{aspect-ratio:16/9;object-fit:cover}
+.ph-art{padding:12px;background:linear-gradient(135deg,#d9b46a,#8e6a2c 45%,#c59a4c 70%,#6e4f1e)}.ph-art img{outline:5px solid #3d2e17}
+.ph-photo{padding:12px;background:#f7f5f1;border:6px solid #1a1918}
+</style>
+<dialog id="dlg" aria-labelledby="pT"><div class="room" id="room"></div></dialog>
+
+<script>
+{
+const S=[
+ {id:'becky',no:'I',call:'MS-OP-01 / I',label:['Fentanyl Addict','Interview: Becky'],box:'#cf9f5f',
+  title:'Fentanyl Addict interview-Becky',creator:'Soft White Underbelly',date:'2023',format:'Video interview',
+  quote:'“It could happen to anybody.”',
+  notes:['Becky monologues on the stigma that she places on herself: the “games we play with ourselves in our mind.” She notes the different societal factors that have impact on her drug use and mental state.','Becky did not want this life but the factors like family, mental health, and stress made it difficult for her to avoid.'],
+  cite:'Soft White Underbelly. 2023. “Fentanyl Addict interview-Becky” YouTube video. Accessed October 13, 2026.',
+  url:'https://www.youtube.com/watch?v=B_PDZfAXxgM',go:'Watch the interview'},
+ {id:'stoehr',no:'II',call:'MS-OP-01 / II',label:['William','Stoehr Art'],box:'#9fb3b8',
+  title:'William Stoehr Art',creator:'William Stoehr',date:'n.d.',format:'Painting',
+  quote:'“Beautifully disturbing.”',
+  notes:['William Stoehr depicts what he believes it means to stigmatize someone in addiction: “stigma can become a barrier to prevention, diagnosis, treatment and recovery.”','The art shows us the grotesque nature of how somebody in addiction is seen in comparison to the distraught emotion that shows the humanity in that person.'],
+  cite:'Stoehr, William. n.d. “William Stoehr Art.” Accessed October 13, 2026.',
+  url:'https://www.williamstoehrart.com/',go:'View the artwork'},
+ {id:'frontline',no:'III',call:'MS-OP-01 / III',label:['The Social','Stigma'],box:'#cf9f5f',
+  title:'The Social Stigma (Heroin Stories)',creator:'FRONTLINE, PBS',date:'n.d.',format:'Web collection',
+  quote:'“The stigma needs to be removed. It can happen to any family.” (Katie, Macomb Township)',
+  notes:['Each perspective from this source gives a glimpse into the lives of a person surrounding opioid addiction.','These people are not scum of the earth or enabling laziness: ordinary people just like anybody else who fell into the broken system of drug prescription and into the disease of addiction.'],
+  cite:'FRONTLINE. n.d. “The Social Stigma.” <i>Heroin Stories</i>. PBS. Accessed October 13, 2026.',
+  url:'https://www.pbs.org/wgbh/frontline/interactive/heroin-stories/theme/the-social-stigma.html/',go:'Read the accounts'},
+ {id:'purdue',no:'IV',call:'MS-OP-01 / IV',label:['Purdue Pharma','Hearing'],box:'#9fb3b8',
+  title:'US Opioid Crisis Victims Testify at Emotional Purdue Pharma Hearing',creator:'Agence France-Presse, Barron’s',date:'2026',format:'News report',
+  quote:'“I hope you feel guilty.”',
+  notes:['A transcript to the court that would sue the Sacklers gives a perspective of the mental health of a young man whose mother died as a result of the atrocities that Purdue Pharma committed.','The mental health of not only the mother, but the son was gravely harmed.'],
+  cite:'Agence France-Presse. 2026. “US Opioid Crisis Victims Testify at Emotional Purdue Pharma Hearing.” <i>Barron’s</i>, April 28, 2026.',
+  url:'https://www.barrons.com/news/us-opioid-crisis-victims-testify-at-emotional-purdue-pharma-hearing-24066c61',go:'Read the report'},
+ {id:'mothers',no:'V',call:'MS-OP-01 / V',label:['My Addiction','Doesn’t Define Me'],box:'#cf9f5f',
+  title:'“My Addiction Doesn’t Define Me”—Experiences of Stigma among Mothers with Opioid Use Disorder',creator:'Bakos-Block, Yatsco, Cohen, Vega and Champagne-Langabeer',date:'2024',format:'Journal article',
+  quote:'“I deserved it,” “they’re better off without me”',
+  notes:['Within this study of women, external stigma becomes internalized shame. Shame creates self-punishing beliefs.','The feelings that arise and the consequent fear of judgment lead to secrecy and withdrawal. Addicts avoid care, and delay the treatment they need, not because they don’t care, but because they care so much that they feel trapped.','The subsequent isolation and shame then can fuel continued use or relapse, which deepens the cycle.'],
+  cite:'Bakos-Block, Christine, Andrea Yatsco, A. Sarah Cohen, Francine Vega, and Tiffany Champagne-Langabeer. 2024. “‘My Addiction Doesn’t Define Me’—Experiences of Stigma among Mothers with Opioid Use Disorder.” <i>Pharmacoepidemiology</i> 3 (1): 57–68.',
+  url:'https://doi.org/10.3390/pharma3010004',go:'Read the article'}
+];
+const OBJ={
+ becky:`<svg viewBox="0 0 220 200"><g filter="url(#sh)"><path d="M96 150h28l8 26H88z" fill="#2a2a2a"/><ellipse cx="110" cy="178" rx="42" ry="7" fill="#1e1e1e"/>
+  <rect x="8" y="14" width="204" height="138" rx="8" fill="#151515"/><rect x="16" y="22" width="188" height="118" rx="3" fill="url(#scr)"/>
+  <ellipse cx="102" cy="72" rx="32" ry="40" fill="#cfcfcf" opacity=".22" filter="url(#bl)"/><path d="M60 140c8-34 30-44 44-44s38 12 46 44z" fill="#000" opacity=".45"/>
+  <circle cx="110" cy="80" r="17" fill="#fff" opacity=".88"/><path d="M105 71v18l15-9z" fill="#111"/>
+  <rect x="16" y="22" width="188" height="118" fill="url(#glass)"/></g></svg>`,
+ stoehr:`<svg viewBox="0 0 220 260"><g filter="url(#sh)"><rect x="10" y="6" width="200" height="248" fill="url(#gold)"/><rect x="22" y="18" width="176" height="224" fill="#3d2e17"/>
+  <rect x="28" y="24" width="164" height="212" fill="#cfd3d6"/>
+  <g filter="url(#bl)"><ellipse cx="106" cy="104" rx="52" ry="66" fill="#d6ad52" opacity=".9"/><ellipse cx="96" cy="170" rx="58" ry="40" fill="#25293a" opacity=".85"/>
+  <ellipse cx="62" cy="196" rx="14" ry="20" fill="#8d6bd0" opacity=".8"/><ellipse cx="150" cy="190" rx="12" ry="18" fill="#8d6bd0" opacity=".7"/><ellipse cx="132" cy="70" rx="26" ry="20" fill="#e6c977" opacity=".8"/></g>
+  <rect x="28" y="24" width="164" height="212" filter="url(#grain)" fill="#000" opacity=".25"/></g></svg>`,
+ frontline:`<svg viewBox="0 0 220 200"><g filter="url(#sh)"><rect x="6" y="10" width="208" height="170" fill="#5b4330"/><rect x="14" y="18" width="192" height="154" fill="url(#cork)"/>
+  <g fill="url(#paper)"><rect x="26" y="30" width="72" height="50" transform="rotate(-4 62 55)"/><rect x="112" y="28" width="80" height="54" transform="rotate(3 152 55)"/><rect x="30" y="96" width="78" height="56" transform="rotate(2 69 124)"/><rect x="120" y="98" width="70" height="58" transform="rotate(-3 155 127)"/></g>
+  <g stroke="#7c8aa0" stroke-width="1.4" opacity=".7"><path d="M34 46h52M34 54h46M34 62h50M120 44h60M120 52h54M120 60h58M38 112h56M38 120h52M38 128h58M128 114h48M128 122h52M128 130h44"/></g>
+  <g fill="#b23a2b"><circle cx="62" cy="34" r="4"/><circle cx="152" cy="32" r="4"/><circle cx="69" cy="100" r="4"/><circle cx="155" cy="102" r="4"/></g></g></svg>`,
+ purdue:`<svg viewBox="0 0 220 200"><g filter="url(#sh)"><rect x="14" y="150" width="192" height="34" fill="#2b2a29"/><rect x="14" y="150" width="192" height="5" fill="#4a4846"/>
+  <g transform="rotate(-6 90 110)"><rect x="40" y="56" width="92" height="104" fill="url(#paper)"/><g stroke="#888" stroke-width="1.3"><path d="M50 74h60M50 84h72M50 92h68M50 100h72M50 108h52M50 118h70M50 126h64M50 134h70M50 142h40"/></g><path d="M50 66h36" stroke="#333" stroke-width="3"/></g>
+  <g transform="rotate(5 140 110)"><rect x="98" y="50" width="92" height="106" fill="url(#paper)"/><g stroke="#888" stroke-width="1.3"><path d="M108 76h66M108 86h72M108 94h60M108 102h70M108 110h72M108 120h56M108 128h70M108 136h64"/></g><path d="M108 62h46" stroke="#333" stroke-width="3"/></g>
+  <rect x="14" y="26" width="192" height="124" fill="url(#glass)" stroke="#d9e2e6" stroke-opacity=".35"/></g></svg>`,
+ mothers:`<svg viewBox="0 0 220 200"><g filter="url(#sh)"><path d="M110 40C80 30 40 30 14 38v128c26-8 66-8 96 2z" fill="url(#paper)"/><path d="M110 40c30-10 70-10 96-2v128c-26-8-66-8-96 2z" fill="url(#paper)"/>
+  <path d="M110 40v128" stroke="#c8c1b2" stroke-width="2"/><path d="M26 54h70" stroke="#222" stroke-width="5"/><path d="M26 66h56" stroke="#222" stroke-width="5"/>
+  <g stroke="#9a948a" stroke-width="1.3"><path d="M26 84h72M26 92h72M26 100h68M26 108h72M26 116h60M26 124h72M26 132h70M26 140h64M124 54h70M124 62h72M124 70h64M124 78h72M124 86h70M124 94h60M124 110h72M124 118h66M124 126h72M124 134h58"/></g>
+  <path d="M14 166c26-8 66-8 96 2 30-10 70-10 96-2v6c-26-8-66-8-96 2-30-10-70-10-96-2z" fill="#8a8173"/></g></svg>`
+};
+const KIND={becky:'screen',stoehr:'art',frontline:'photo',purdue:'photo',mothers:'photo'};
+const pic=id=>`<span class="ph ph-${KIND[id]}"><img data-id="${id}" alt=""></span>${OBJ[id]}`;
+const EXT=['jpg','jpeg','png','webp'];
+function loadPics(root){root.querySelectorAll('.ph img').forEach(img=>{let k=0;const box=img.parentNode;img.addEventListener('load',()=>box.classList.add('ok'));img.addEventListener('error',()=>{k++;if(k<EXT.length)img.src='images/'+img.dataset.id+'.'+EXT[k]});img.src='images/'+img.dataset.id+'.'+EXT[0]})}
+const MED={becky:'Digital video',stoehr:'Painting',frontline:'Collected accounts',purdue:'News report',mothers:'Journal article'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const short=s=>s.title.length>60?s.label.join(' '):s.title;
+
+$('wall').innerHTML=S.map((s,i)=>`<div class="bay"><button class="obj" data-id="${s.id}" aria-label="Open exhibit ${i+1}: ${esc(s.title)}">${pic(s.id)}</button>
+ <div class="wl"><span class="n">${i+1}</span><b>${esc(short(s))}</b><span class="m">${esc(s.creator)}, ${s.date}</span><span class="m">${MED[s.id]}</span><button data-id="${s.id}">View exhibit</button></div></div>`).join('');
+loadPics($('wall'));
+$('bib').innerHTML=[...S].sort((a,b)=>a.cite.replace(/<[^>]+>/g,'').localeCompare(b.cite.replace(/<[^>]+>/g,''))).map(s=>`<li>${s.cite} <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>.</li>`).join('');
+
+function open(id){
+ const i=S.findIndex(s=>s.id===id);if(i<0)return;const s=S[i],p=S[(i+S.length-1)%S.length],n=S[(i+1)%S.length];
+ $('room').innerHTML=`<div class="stage"><div class="top"><span>Gallery 1 · Exhibit ${i+1} of ${S.length}</span><button data-act="close">Back to gallery</button></div>
+  <div class="pc">${pic(s.id)}</div><div class="plinth"></div></div>
+ <div class="panel"><span class="n">Exhibit ${i+1}</span><h2 id="pT">${esc(s.title)}</h2>
+  <dl class="meta"><dt>Creator</dt><dd>${esc(s.creator)}</dd><dt>Date</dt><dd>${s.date}</dd><dt>Medium</dt><dd>${MED[s.id]}</dd></dl>
+  <p class="pq">${esc(s.quote)}</p>${s.notes.map(t=>`<p>${esc(t)}</p>`).join('')}
+  <div class="credit">${s.cite}</div>
+  <div class="acts"><a class="b" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.go)} ↗</a></div>
+  <div class="acts" style="justify-content:space-between"><button class="b o" data-act="go" data-id="${p.id}">← Exhibit ${i?i:S.length}</button><button class="b o" data-act="go" data-id="${n.id}">Exhibit ${(i+1)%S.length+1} →</button></div></div>`;
+ loadPics($('room'));
+ if(!$('dlg').open)$('dlg').showModal();
+ $('dlg').scrollTop=0;
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+$('dlg').addEventListener('close',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+$('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='close')$('dlg').close();if(b.dataset.act==='go')open(b.dataset.id)});
+document.addEventListener('click',e=>{const b=e.target.closest('#wall [data-id]');if(b)open(b.dataset.id)});
+const route=()=>{const h=location.hash.slice(1);if(S.some(s=>s.id===h))open(h)};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
